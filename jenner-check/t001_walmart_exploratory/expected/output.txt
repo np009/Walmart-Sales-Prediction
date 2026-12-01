@@ -1,0 +1,259 @@
+                                                     Final Dataset                 16:55 Tuesday, December 1, 2026     1
+
+                                                               Temperature_
+    store_                                            Holiday_      in_
+Obs number                          Date Weekly_Sales   Flag    Farrenheit    Fuel_Price      CPI Unemployment PERCENTn
+
+  1    1        Friday, February 5, 2010  $1643690.90     0        42.31           $2.57   211.10    0.0811      .
+  2    1          Friday, March 12, 2010  $1439541.59     0        57.79           $2.67   211.38    0.0811      .
+  3    1          Friday, April 16, 2010  $1466058.28     0        66.32           $2.81   210.49    0.0781      .
+  4    1            Friday, May 21, 2010  $1399662.07     0        76.44           $2.83   210.62    0.0781      .
+  5    1           Friday, June 25, 2010  $1422711.60     0        84.34           $2.65   211.34    0.0781      .
+  6    1           Friday, July 30, 2010  $1371986.60     0        81.84           $2.64   211.37    0.0779      .
+  7    1       Friday, September 3, 2010  $1540163.53     0        81.21           $2.58   211.53    0.0779      .
+  8    1         Friday, October 8, 2010  $1508239.93     0        63.93           $2.63   211.75    0.0784      .
+  9    1       Friday, November 12, 2010  $1494479.49     0        59.61           $2.73   212.00    0.0784      .
+ 10    1       Friday, December 17, 2010  $1891034.93     0        49.84           $2.87   211.41    0.0784      .
+ 11    1        Friday, January 21, 2011  $1327405.42     0        44.04           $3.02   211.83    0.0774      .
+ 12    1       Friday, February 25, 2011  $1456800.28     0        62.90           $3.07   213.54    0.0774      .
+ 13    1           Friday, April 1, 2011  $1495064.75     0        59.17           $3.52   214.84    0.0768      .
+ 14    1             Friday, May 6, 2011  $1629391.28     0        64.61           $3.91   215.80    0.0768      .
+ 15    1           Friday, June 10, 2011  $1588948.32     0        83.13           $3.65   215.04    0.0768      .
+ 16    1           Friday, July 15, 2011  $1455119.97     0        88.54           $3.58   215.36    0.0796      .
+ 17    1         Friday, August 19, 2011  $1530761.43     0        89.94           $3.55   215.67    0.0796      .
+ 18    1      Friday, September 23, 2011  $1380020.27     0        75.80           $3.47   216.38    0.0796      .
+ 19    1        Friday, October 28, 2011  $1445249.09     0        66.57           $3.37   217.68    0.0787      .
+ 20    1        Friday, December 2, 2011  $1584083.95     0        48.91           $3.17   218.71    0.0787      .
+ 21    1         Friday, January 6, 2012  $1550369.92     0        49.01           $3.16   219.71    0.0735      .
+ 22    1       Friday, February 10, 2012  $1802477.43     1        48.02           $3.41   220.27    0.0735      .
+ 23    1          Friday, March 16, 2012  $1677472.78     0        64.74           $3.73   221.21    0.0735      .
+ 24    1          Friday, April 20, 2012  $1521577.87     0        66.76           $3.88   221.56    0.0714      .
+ 25    1            Friday, May 25, 2012  $1555444.55     0        77.22           $3.56   221.74    0.0714      .
+ 26    1           Friday, June 29, 2012  $1540421.49     0        84.88           $3.29   221.84    0.0714      .
+ 27    1          Friday, August 3, 2012  $1631135.79     0        86.11           $3.42   221.95    0.0691      .
+ 28    1       Friday, September 7, 2012  $1661767.33     1        83.96           $3.73   222.44    0.0691      .
+ 29    1        Friday, October 12, 2012  $1573072.81     0        62.99           $3.60   223.38    0.0657      .
+ 30    2        Friday, February 5, 2010  $2136989.46     0        40.19           $2.57   210.75    0.0832      .
+ 31    2          Friday, March 12, 2010  $1990483.78     0        57.56           $2.67   211.04    0.0832      .
+ 32    2          Friday, April 16, 2010  $1874957.94     0        68.07           $2.81   210.15    0.0820      .
+ 33    2            Friday, May 21, 2010  $1896937.10     0        74.83           $2.83   210.28    0.0820      .
+ 34    2           Friday, June 25, 2010  $1939927.09     0        86.26           $2.65   211.00    0.0820      .
+ 35    2           Friday, July 30, 2010  $1804246.16     0        83.49           $2.64   211.03    0.0810      .
+ 36    2       Friday, September 3, 2010  $1904608.09     0        81.83           $2.58   211.19    0.0810      .
+ 37    2         Friday, October 8, 2010  $1849921.44     0        63.19           $2.63   211.40    0.0816      .
+ 38    2       Friday, November 12, 2010  $1916812.74     0        59.69           $2.73   211.66    0.0816      .
+ 39    2       Friday, December 17, 2010  $2609166.75     0        47.55           $2.87   211.06    0.0816      .
+ 40    2        Friday, January 21, 2011  $1751384.90     0        41.40           $3.02   211.49    0.0803      .
+
+
+                                                     Final Dataset                 16:55 Tuesday, December 1, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CLEANED           Observations          87
+                          Member Type          DATA                   Variables             9
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 16:55:09    Deleted Observations  0
+                          Last Modified        12/01/2026 16:55:09    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ba21b2fb55164c61845ec4628c3682c2/work/cf80f4f4-2de3-49b4-a0ec-385d0bd30af2/cleaned.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       9373067
+Access Permission  rw-r--r--
+File Size (bytes)  9592
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                              #    Variable                     Type    Len    Format
+
+                              7    CPI                          Num       8    8.2
+                              2    Date                         Num       8    WEEKDATE.
+                              6    Fuel_Price                   Num       8    DOLLAR12.2
+                              4    Holiday_Flag                 Num       8
+                              9    PERCENTn                     Num       8    .4
+                              1    store_number                 Char      2
+                              5    Temperature_in_Farrenheit    Num       8
+                              8    Unemployment                 Num       8    .4
+                              3    Weekly_Sales                 Num       8    DOLLAR12.2
+
+
+                                                     Final Dataset                 16:55 Tuesday, December 1, 2026     3
+
+                                                  The MEANS Procedure
+
+       Variable                      N               Mean           Std Dev            Minimum            Maximum
+       ----------------------------------------------------------------------------------------------------------
+       Date                         87      18788.0000000       294.5285946      18298.0000000      19278.0000000
+       Weekly_Sales                 87    1843691.0579310    283466.8309758    1327405.4200000    2819193.1700000
+       Holiday_Flag                 87          0.0689655         0.2548645          0.0000000          1.0000000
+       Temperature_in_Farrenheit    87         63.3322989        17.1139422         24.0700000         90.2200000
+       Fuel_Price                   87          3.2737126         0.4443090          2.5720000          4.0460000
+       CPI                          87        213.4928187         5.3815006        203.7307486        223.3812965
+       Unemployment                 87          0.0754292         0.0047613          0.0617000          0.0832400
+       PERCENTn                      0                  .                 .                  .                  .
+       ----------------------------------------------------------------------------------------------------------
+
+
+                                      Add a new variable 'year' to cleaned dataset                                     4
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                                T
+                                                                e
+                                                                m
+                                                                p
+                                                                e
+                                                                r
+                                                                a
+                                                                t
+                                                                u
+                                                                r
+                                                                e
+                                                                _
+                                                                i
+      s                                               W   H     n                                    U
+      t                                               e   o     _                                    n
+      o                                               e   l     F                F                   e
+      r                                               k   i     a                u                   m
+      e                                               l   d     r                e                   p       P
+      _                                               y   a     r                l                   l       E
+      n                                               _   y     e                _                   o       R
+      u                                               S   _     n                P                   y       C
+      m                                D              a   F     h                r                   m       E     Y
+  O   b                                a              l   l     e                i          C        e       N     e
+  b   e                                t              e   a     i                c          P        n       T     a
+  s   r                                e              s   g     t                e          I        t       n     r
+
+  1    1        Friday, February 5, 2010    $1643690.90   0   42.31          $2.57     211.10   0.0811   .       2010
+  2    1          Friday, March 12, 2010    $1439541.59   0   57.79          $2.67     211.38   0.0811   .       2010
+  3    1          Friday, April 16, 2010    $1466058.28   0   66.32          $2.81     210.49   0.0781   .       2010
+  4    1            Friday, May 21, 2010    $1399662.07   0   76.44          $2.83     210.62   0.0781   .       2010
+  5    1           Friday, June 25, 2010    $1422711.60   0   84.34          $2.65     211.34   0.0781   .       2010
+
+
+                                      Add a new variable 'year' to cleaned dataset                                     5
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.CLEANED_WALMART    Observations          87
+                         Member Type          DATA                    Variables             10
+                         Engine               PARQUET                 Indexes               0
+                         Created              12/01/2026 16:55:09     Deleted Observations  0
+                         Last Modified        12/01/2026 16:55:09     Compressed            NO
+                         Protection                                   Sorted                NO
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                                Engine/Host Dependent Information
+
+Filename           /tmp/work/r_ba21b2fb55164c61845ec4628c3682c2/work/cf80f4f4-2de3-49b4-a0ec-385d0bd30af2/cleaned_walmart.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       9373071
+Access Permission  rw-r--r--
+File Size (bytes)  10252
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                               #    Variable                     Type    Len    Format
+
+                               7    CPI                          Num       8    8.2
+                               2    Date                         Num       8    WEEKDATE.
+                               6    Fuel_Price                   Num       8    DOLLAR12.2
+                               4    Holiday_Flag                 Num       8
+                               9    PERCENTn                     Num       8    .4
+                               1    store_number                 Char      2
+                               5    Temperature_in_Farrenheit    Num       8
+                               8    Unemployment                 Num       8    .4
+                               3    Weekly_Sales                 Num       8    DOLLAR12.2
+                              10    Year                         Num       8
+
+
+                                      Add a new variable 'year' to cleaned dataset                                     6
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                  The MEANS Procedure
+
+   Variable                     N   N Miss           Mean         Median        Maximum        Minimum        Std Dev
+   ------------------------------------------------------------------------------------------------------------------
+   Date                        87        0        18788.0        18788.0        19278.0        18298.0          294.5
+   Weekly_Sales                87        0      1843691.1      1884427.8      2819193.2      1327405.4       283466.8
+   Holiday_Flag                87        0            0.1            0.0            1.0            0.0            0.3
+   Temperature_in_Farrenheit   87        0           63.3           63.7           90.2           24.1           17.1
+   Fuel_Price                  87        0            3.3            3.4            4.0            2.6            0.4
+   CPI                         87        0          213.5          213.1          223.4          203.7            5.4
+   Unemployment                87        0            0.1            0.1            0.1            0.1            0.0
+   PERCENTn                     0       87             .              .              .              .              .
+   Year                        87        0         2011.0         2011.0         2012.0         2010.0            0.8
+   ------------------------------------------------------------------------------------------------------------------
+
+
+                                      Add a new variable 'year' to cleaned dataset                                     7
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                  The MEANS Procedure
+
+                                           Analysis Variable : Weekly_Sales
+
+                                                          N
+                                                Year    Obs                 Sum
+                                        ---------------------------------------
+                                                2010     30    56511452.8600000
+
+                                                2011     30    53224158.2500000
+
+                                                2012     27    50665510.9300000
+                                        ---------------------------------------
+
+
+                                           Top5 walmart stores from each year      16:55 Tuesday, December 1, 2026     8
+
+                                                         store_
+                                         rank    Year    number    Weekly_Sales
+
+                                           1     2010      20       $2819193.17
+                                           2     2010       2       $2609166.75
+                                           3     2010      20       $2401395.47
+                                           4     2010      20       $2187765.28
+                                           5     2010       2       $2136989.46
+                                           1     2011      20       $2298776.83
+                                           2     2011      20       $2135062.04
+                                           3     2011      20       $2090838.44
+                                           4     2011      20       $2065421.52
+                                           5     2011      20       $2039875.75
+                                           1     2012      20       $2462978.28
+                                           2     2012      20       $2162951.36
+                                           3     2012      20       $2114989.00
+                                           4     2012       2       $2103322.68
+                                           5     2012      20       $2094515.71
+
+
+                                              Top 5 Walmart Stores by Year         16:55 Tuesday, December 1, 2026     9
+
+                                                  The MEANS Procedure
+
+       Variable                             Mean          Median         Maximum         Minimum         Std Dev
+       ---------------------------------------------------------------------------------------------------------
+       Date                              18788.0         18788.0         19278.0         18298.0           294.5
+       Weekly_Sales                    1843691.1       1884427.8       2819193.2       1327405.4        283466.8
+       Holiday_Flag                          0.1             0.0             1.0             0.0             0.3
+       Temperature_in_Farrenheit            63.3            63.7            90.2            24.1            17.1
+       Fuel_Price                            3.3             3.4             4.0             2.6             0.4
+       CPI                                 213.5           213.1           223.4           203.7             5.4
+       Unemployment                          0.1             0.1             0.1             0.1             0.0
+       PERCENTn                               .               .               .               .               .
+       Year                               2011.0          2011.0          2012.0          2010.0             0.8
+       ---------------------------------------------------------------------------------------------------------
+

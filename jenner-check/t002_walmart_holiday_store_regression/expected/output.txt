@@ -1,0 +1,220 @@
+                                                     Final Dataset                 16:55 Tuesday, December 1, 2026     1
+
+                                                               Temperature_
+    store_                                            Holiday_      in_
+Obs number                          Date Weekly_Sales   Flag     Farenheit    Fuel_Price      CPI Unemployment PERCENTn
+
+  1    1        Friday, February 5, 2010  $1643690.90     0        42.31           $2.57   211.10    0.0811      .
+  2    1          Friday, March 12, 2010  $1439541.59     0        57.79           $2.67   211.38    0.0811      .
+  3    1          Friday, April 16, 2010  $1466058.28     0        66.32           $2.81   210.49    0.0781      .
+  4    1            Friday, May 21, 2010  $1399662.07     0        76.44           $2.83   210.62    0.0781      .
+  5    1           Friday, June 25, 2010  $1422711.60     0        84.34           $2.65   211.34    0.0781      .
+  6    1           Friday, July 30, 2010  $1371986.60     0        81.84           $2.64   211.37    0.0779      .
+  7    1       Friday, September 3, 2010  $1540163.53     0        81.21           $2.58   211.53    0.0779      .
+  8    1         Friday, October 8, 2010  $1508239.93     0        63.93           $2.63   211.75    0.0784      .
+  9    1       Friday, November 12, 2010  $1494479.49     0        59.61           $2.73   212.00    0.0784      .
+ 10    1       Friday, December 17, 2010  $1891034.93     0        49.84           $2.87   211.41    0.0784      .
+ 11    1        Friday, January 21, 2011  $1327405.42     0        44.04           $3.02   211.83    0.0774      .
+ 12    1       Friday, February 25, 2011  $1456800.28     0        62.90           $3.07   213.54    0.0774      .
+ 13    1           Friday, April 1, 2011  $1495064.75     0        59.17           $3.52   214.84    0.0768      .
+ 14    1             Friday, May 6, 2011  $1629391.28     0        64.61           $3.91   215.80    0.0768      .
+ 15    1           Friday, June 10, 2011  $1588948.32     0        83.13           $3.65   215.04    0.0768      .
+ 16    1           Friday, July 15, 2011  $1455119.97     0        88.54           $3.58   215.36    0.0796      .
+ 17    1         Friday, August 19, 2011  $1530761.43     0        89.94           $3.55   215.67    0.0796      .
+ 18    1      Friday, September 23, 2011  $1380020.27     0        75.80           $3.47   216.38    0.0796      .
+ 19    1        Friday, October 28, 2011  $1445249.09     0        66.57           $3.37   217.68    0.0787      .
+ 20    1        Friday, December 2, 2011  $1584083.95     0        48.91           $3.17   218.71    0.0787      .
+ 21    1         Friday, January 6, 2012  $1550369.92     0        49.01           $3.16   219.71    0.0735      .
+ 22    1       Friday, February 10, 2012  $1802477.43     1        48.02           $3.41   220.27    0.0735      .
+ 23    1          Friday, March 16, 2012  $1677472.78     0        64.74           $3.73   221.21    0.0735      .
+ 24    1          Friday, April 20, 2012  $1521577.87     0        66.76           $3.88   221.56    0.0714      .
+ 25    1            Friday, May 25, 2012  $1555444.55     0        77.22           $3.56   221.74    0.0714      .
+ 26    1           Friday, June 29, 2012  $1540421.49     0        84.88           $3.29   221.84    0.0714      .
+ 27    1          Friday, August 3, 2012  $1631135.79     0        86.11           $3.42   221.95    0.0691      .
+ 28    1       Friday, September 7, 2012  $1661767.33     1        83.96           $3.73   222.44    0.0691      .
+ 29    1        Friday, October 12, 2012  $1573072.81     0        62.99           $3.60   223.38    0.0657      .
+ 30    2        Friday, February 5, 2010  $2136989.46     0        40.19           $2.57   210.75    0.0832      .
+ 31    2          Friday, March 12, 2010  $1990483.78     0        57.56           $2.67   211.04    0.0832      .
+ 32    2          Friday, April 16, 2010  $1874957.94     0        68.07           $2.81   210.15    0.0820      .
+ 33    2            Friday, May 21, 2010  $1896937.10     0        74.83           $2.83   210.28    0.0820      .
+ 34    2           Friday, June 25, 2010  $1939927.09     0        86.26           $2.65   211.00    0.0820      .
+ 35    2           Friday, July 30, 2010  $1804246.16     0        83.49           $2.64   211.03    0.0810      .
+ 36    2       Friday, September 3, 2010  $1904608.09     0        81.83           $2.58   211.19    0.0810      .
+ 37    2         Friday, October 8, 2010  $1849921.44     0        63.19           $2.63   211.40    0.0816      .
+ 38    2       Friday, November 12, 2010  $1916812.74     0        59.69           $2.73   211.66    0.0816      .
+ 39    2       Friday, December 17, 2010  $2609166.75     0        47.55           $2.87   211.06    0.0816      .
+ 40    2        Friday, January 21, 2011  $1751384.90     0        41.40           $3.02   211.49    0.0803      .
+
+
+                                                     Final Dataset                 16:55 Tuesday, December 1, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                         Data Set Name        WORK.CLEANED_WALMART    Observations          87
+                         Member Type          DATA                    Variables             9
+                         Engine               PARQUET                 Indexes               0
+                         Created              12/01/2026 16:55:11     Deleted Observations  0
+                         Last Modified        12/01/2026 16:55:11     Compressed            NO
+                         Protection                                   Sorted                NO
+                         Data Set Type
+                         Label
+                         Encoding             utf-8  Unicode (UTF-8)
+
+
+                                                Engine/Host Dependent Information
+
+Filename           /tmp/work/r_f962461aec324f3b81f1495bc655af1d/work/e899715a-8b3b-48e5-8b0c-fc02e5a209f9/cleaned_walmart.parquet
+Release Created    1.5.132
+Host Created       LINUX
+Inode Number       9373067
+Access Permission  rw-r--r--
+File Size (bytes)  9598
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                               #    Variable                    Type    Len    Format
+
+                               7    CPI                         Num       8    8.2
+                               2    Date                        Num       8    WEEKDATE.
+                               6    Fuel_Price                  Num       8    DOLLAR12.2
+                               4    Holiday_Flag                Num       8
+                               9    PERCENTn                    Num       8    .4
+                               1    store_number                Char      2
+                               5    Temperature_in_Farenheit    Num       8
+                               8    Unemployment                Num       8    .4
+                               3    Weekly_Sales                Num       8    DOLLAR12.2
+
+
+                                     Examine relationship between Holiday and sales                                    3
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                  The TTEST Procedure
+                                                Variable:  Weekly_Sales
+
+                Holiday_Flag  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                ------------  -------------  --------  --------  --------  --------  --------  --------
+                0                                  81   1831991    281835   31315.0   1327405   2819193
+                1                                   6   2001642    281125    114769   1661767   2462978
+                Diff (1-2)    Pooled                    -169651    281793    119226                    
+                Diff (1-2)    Satterthwaite             -169651              118964                    
+
+                                                          95% CL Mean                  95% CL Std Dev
+                Holiday_Flag  Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+                ------------  -------------  --------  --------  --------  --------  --------  --------
+                0                             1831991   1769672   1894310    281835    244120    333441
+                1                             2001642   1706620   2296664    281125    175480    689491
+                Diff (1-2)    Pooled          -169651   -406705   67402.6    281793    245058    331585
+                Diff (1-2)    Satterthwaite   -169651   -463579    124277                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            85     -1.42    0.1584
+                                 Satterthwaite  Unequal      5.7702     -1.43    0.2056
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        80         5      1.01    0.8525
+
+
+                                 Sales in Holiday Week versus Sales in Non Holiday Week                                4
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                                             total_
+                                   Obs                             Date       sales
+
+                                     1         Friday, February 5, 2010    6182075.83
+                                     2           Friday, March 12, 2010    5441000.21
+                                     3           Friday, April 16, 2010    5326800.81
+                                     4             Friday, May 21, 2010    5190336.07
+                                     5            Friday, June 25, 2010    5335774.56
+                                     6            Friday, July 30, 2010    5132129.35
+                                     7        Friday, September 3, 2010    5566333.03
+                                     8          Friday, October 8, 2010    5418550.64
+                                     9        Friday, November 12, 2010    5599057.51
+                                    10        Friday, December 17, 2010    7319394.85
+                                    11         Friday, January 21, 2011    4860595.98
+                                    12        Friday, February 25, 2011    5228919.88
+                                    13            Friday, April 1, 2011    5223229.20
+                                    14              Friday, May 6, 2011    5557973.32
+                                    15            Friday, June 10, 2011    5653163.52
+                                    16            Friday, July 15, 2011    5280183.01
+                                    17          Friday, August 19, 2011    5364873.95
+                                    18       Friday, September 23, 2011    4937439.75
+                                    19         Friday, October 28, 2011    5279966.86
+                                    20         Friday, December 2, 2011    5837812.78
+                                    21          Friday, January 6, 2012    5314592.00
+                                    22        Friday, February 10, 2012    6368778.39
+                                    23           Friday, March 16, 2012    5718546.62
+                                    24           Friday, April 20, 2012    5253350.16
+                                    25             Friday, May 25, 2012    5583224.64
+                                    26            Friday, June 29, 2012    5477420.22
+                                    27           Friday, August 3, 2012    5671756.14
+                                    28        Friday, September 7, 2012    5641073.46
+                                    29         Friday, October 12, 2012    5636769.30
+
+
+                                 Sales in Holiday Week versus Sales in Non Holiday Week                                5
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                               Temperature_
+    store_                                            Holiday_      in_
+Obs number                          Date Weekly_Sales   Flag     Farenheit    Fuel_Price      CPI Unemployment PERCENTn
+
+  1   20        Friday, January 21, 2011  $1781805.66     0        27.43           $3.23   205.05    0.0734      .
+  2   20          Friday, April 20, 2012  $1884427.84     0        60.11           $4.03   214.37    0.0714      .
+  3   20      Friday, September 23, 2011  $1888119.70     0        62.15           $3.71   209.50    0.0727      .
+  4   20            Friday, May 21, 2010  $1893736.90     0        60.38           $2.96   203.88    0.0786      .
+  5   20           Friday, April 1, 2011  $1927993.09     0        32.43           $3.64   207.88    0.0729      .
+  6   20       Friday, February 25, 2011  $1938608.52     0        33.20           $3.27   206.64    0.0734      .
+  7   20           Friday, July 30, 2010  $1955896.59     0        76.03           $2.78   204.61    0.0753      .
+  8   20         Friday, January 6, 2012  $1964701.94     0        33.42           $3.42   212.57    0.0696      .
+  9   20           Friday, June 25, 2010  $1973135.87     0        75.17           $2.81   204.57    0.0786      .
+ 10   20          Friday, April 16, 2010  $1985784.59     0        55.43           $2.90   203.73    0.0786      .
+ 11   20         Friday, August 19, 2011  $1990017.93     0        71.25           $3.75   208.84    0.0727      .
+ 12   20          Friday, March 12, 2010  $2010974.84     0        43.82           $2.82   204.53    0.0819      .
+ 13   20           Friday, July 15, 2011  $2039875.75     0        74.88           $3.76   208.53    0.0727      .
+ 14   20           Friday, June 29, 2012  $2055952.61     0        74.15           $3.51   214.65    0.0714      .
+ 15   20         Friday, October 8, 2010  $2060389.27     0        51.50           $2.76   204.95    0.0748      .
+ 16   20          Friday, March 16, 2012  $2064991.71     0        53.73           $3.86   214.02    0.0696      .
+ 17   20        Friday, October 28, 2011  $2065421.52     0        49.36           $3.57   210.69    0.0708      .
+ 18   20       Friday, September 7, 2012  $2080529.06     1        76.36           $3.91   215.22    0.0728      .
+ 19   20             Friday, May 6, 2011  $2090838.44     0        53.41           $4.05   208.80    0.0729      .
+ 20   20          Friday, August 3, 2012  $2094515.71     0        74.73           $3.65   214.74    0.0728      .
+
+
+                                 Sales in Holiday Week versus Sales in Non Holiday Week                                6
+                                                                                   16:55 Tuesday, December 1, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                            Dependent Variable: Weekly_Sales                                            
+
+                                         Number of Observations Read        29
+                                         Number of Observations Used        29
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of        Mean
+                        Source                 DF      Squares       Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   4  1.646149E11  41153720649      0.98    0.4383
+                        Error                  24  1.010466E12  42102739083                    
+                        Corrected Total        28  1.175081E12                                 
+
+                              Root MSE         205189.51991    R-Square            0.1401
+                              Dependent Mean  2084565.18552    Adj R-Sq           -0.0032
+                              Coeff Var             9.84328
+
+                                                  Parameter Estimates                                
+
+                  Variable                        DF     Estimate  Standard Error   t Value  Pr > |t|
+                  ------------------------  --------  -----------  --------------  --------  --------
+                  Intercept                        1      -711088         4100219     -0.17    0.8638
+                  Temperature_in_Farenheit         1  -4237.46310      2270.86915     -1.87    0.0743
+                  Fuel_Price                       1       -80170          153125     -0.52    0.6054
+                  CPI                              1        14144           16869      0.84    0.4100
+                  Unemployment                     1      4650890        18847232      0.25    0.8072
+

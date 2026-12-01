@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T16:55:28.605385Z",
+  "_captured_run_id": "r_ba21b2fb55164c61845ec4628c3682c2",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT.WALMART has 87 observations and 8 variables.",
+    "NOTE: The data set WORK.CLEANED_WALMART has 87 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,219 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *MILESTONE 1 – Importing Data;
+5
+6          libname project ".";
+NOTE: Library PROJECT assigned path=..
+7
+8          /* sample of Walmart Rawdata.csv (stores 1, 2 and 20, every 5th week) in place of the PROC IMPORT file */
+9          data PROJECT.walmart;
+10         infile datalines;
+11         input Store Date :ddmmyy10. Weekly_Sales Holiday_Flag Temperature Fuel_Price CPI Unemployment;
+12         format Date ddmmyy10.;
+13         datalines;
+101        ;
+102        run;
+NOTE: DATA PROJECT.WALMART
+
+NOTE: Processing inline DATALINES (87 lines)
+
+NOTE: The data set PROJECT.WALMART has 87 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104        libname project ".";
+NOTE: Library PROJECT assigned path=..
+105
+106        data data_cleaning;
+107        set project.walmart;
+108        Store_Number = put(Store,2.);
+109        drop Store;
+110        Unemployment = Unemployment/100;
+111        format Unemployment 8.4;
+112        format date WEEKDATE.;
+113        format weekly_sales dollar12.2;
+114        format fuel_price dollar12.2;
+115        format Unemployment PERCENTn.4;
+116        format CPI 8.2;
+117        rename Temperature = Temperature_in_Farenheit;
+118        run;
+NOTE: DATA WORK.DATA_CLEANING
+
+NOTE: Variable PERCENTn is uninitialized.
+
+NOTE: There were 87 observations read from the data set PROJECT.WALMART.
+NOTE: The data set WORK.DATA_CLEANING has 87 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+119
+120        data Cleaned_Walmart;
+121        retain store_number;
+122        set data_cleaning;
+123        run;
+NOTE: DATA WORK.CLEANED_WALMART
+
+
+NOTE: There were 87 observations read from the data set WORK.DATA_CLEANING.
+NOTE: The data set WORK.CLEANED_WALMART has 87 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+124
+125        Title "Final Dataset";
+126        proc print data=Cleaned_Walmart (obs=40);
+127        run;
+NOTE: PROC PRINT data=WORK.CLEANED_WALMART
+
+NOTE: PROC PRINT completed: 40 observations printed, 9 variables
+
+NOTE: There were 40 observations read from the data set WORK.CLEANED_WALMART.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+128
+129        proc contents data = Cleaned_Walmart;
+130        run;
+NOTE: PROC CONTENTS data=WORK.CLEANED_WALMART
+
+131
+132        *PART 2: IDENTIFY THE RELATIONSHIP BETWEEN HOLIDAY WEEKS AND SALES;
+133
+134        Title 'Examine relationship between Holiday and sales';
+135        proc ttest data=Cleaned_Walmart ;
+136          class holiday_flag;
+137          var weekly_sales;
+138        run;
+NOTE: PROC TTEST data=WORK.CLEANED_WALMART
+
+NOTE: ODS plot written: ./ods_output/ttest_summarypanel.svg
+NOTE: ODS plot written: ./ods_output/ttest_qqplot.svg
+NOTE: PROC TTEST ODS Graphics generated.
+NOTE: PROC TTEST statement used.
+139
+140        Title 'Sales in Holiday Week versus Sales in Non Holiday Week';
+141        proc sgplot data=Cleaned_Walmart;
+142           vbar Holiday_Flag / response=Weekly_Sales stat=mean;
+143        run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+144
+145        *PART 3: IDENTITY WHICH HOLIDAY IMPACT THE MOST ON SALES;
+146
+147        proc sql;
+148          create table total_sales as
+149          select date, sum(weekly_sales) as total_sales
+150          from Cleaned_Walmart
+151          group by date;
+152        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TOTAL_SALES created, with 29 rows and 2 columns.
+NOTE: PROC SQL statement used.
+153
+154        proc print data=total_sales;
+155        run;
+NOTE: PROC PRINT data=WORK.TOTAL_SALES
+
+NOTE: PROC PRINT completed: 29 observations printed, 2 variables
+
+NOTE: There were 29 observations read from the data set WORK.TOTAL_SALES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156
+157        proc sgplot data=total_sales;
+158          series x=date y=total_sales / curvelabel;
+159          xaxis valuesformat=date9. label='Date';
+160          yaxis label='Total Weekly Sales';
+161        run;
+NOTE: PROC SGPLOT data=WORK.TOTAL_SALES
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+162
+163        *PART 4: WHAT FACTORS CAN IMPACT ON SALES OF A STORE?;
+164
+165        *4.1 Create a new dataset that contains only the values of the selected store;
+166
+167        proc sort data=Cleaned_Walmart;
+168          by store_number weekly_sales;
+169        run;
+NOTE: PROC SORT data=WORK.CLEANED_WALMART
+
+NOTE: There were 87 observations read from the data set WORK.CLEANED_WALMART.
+NOTE: The data set WORK.CLEANED_WALMART has 87 observations and 9 variables.
+NOTE: PROC SORT statement used.
+170
+171        proc summary data=Cleaned_Walmart;
+172          class store_number;
+173          var weekly_sales;
+174          output out=store_summary sum(weekly_sales)= ;
+175          format weekly_sales dollar24.2;
+176        run;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.STORE_SUMMARY has 4 observations and 4 variables.
+NOTE: PROC SUMMARY statement used.
+177
+178        data store_summary;
+179          set store_summary;
+180          if store_number > 0;
+181        run;
+NOTE: DATA WORK.STORE_SUMMARY
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      180:6
+
+NOTE: There were 4 observations read from the data set WORK.STORE_SUMMARY.
+NOTE: The data set WORK.STORE_SUMMARY has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+182
+183        proc sort data=store_summary;
+184          by descending weekly_sales;
+185        run;
+NOTE: PROC SORT data=WORK.STORE_SUMMARY
+
+NOTE: There were 3 observations read from the data set WORK.STORE_SUMMARY.
+NOTE: The data set WORK.STORE_SUMMARY has 3 observations and 4 variables.
+NOTE: PROC SORT statement used.
+186
+187        data store_data;
+188          set Cleaned_Walmart;
+189          where store_number = '20';
+190        run;
+NOTE: DATA WORK.STORE_DATA
+
+
+NOTE: There were 29 observations read from the data set WORK.CLEANED_WALMART.
+      WHERE store_number='20';
+NOTE: The data set WORK.STORE_DATA has 29 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+191
+192        Proc print data=store_data (obs=20);
+193        run;
+NOTE: PROC PRINT data=WORK.STORE_DATA
+
+NOTE: PROC PRINT completed: 20 observations printed, 9 variables
+
+NOTE: There were 20 observations read from the data set WORK.STORE_DATA.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+194
+195        *4.2 Using the new data set to run a regression model to identify the relationship between variables;
+196
+197        proc reg data=store_data;
+198          model weekly_sales = Temperature_in_Farenheit fuel_price cpi unemployment ;
+199        run;
+NOTE: PROC REG data=WORK.STORE_DATA
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg

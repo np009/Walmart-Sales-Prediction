@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_walmart_exploratory",
+  "source_file": "sas walmart final.sas",
+  "source_blob_sha": "6f5658fcf75e5961f6842d3fd37e4e06546be1aa",
+  "source_commit": "fcc9447032ace8da8ec584f23e7613908e75e0e0",
+  "notes": "Milestones 1-3 of the Walmart sales script (cleaning, yearly totals, top-5 stores per year, histograms and boxplots). PROC IMPORT replaced by a 87-row sample (stores 1, 2, 20, every 5th week) of Walmart Rawdata.csv as datalines; libname path pointed at the bundle directory."
+}

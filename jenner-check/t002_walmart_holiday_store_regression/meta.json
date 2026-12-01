@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_walmart_holiday_store_regression",
+  "source_file": "sas walmart final.sas",
+  "source_blob_sha": "6f5658fcf75e5961f6842d3fd37e4e06546be1aa",
+  "source_commit": "fcc9447032ace8da8ec584f23e7613908e75e0e0",
+  "notes": "Milestone 4 of the Walmart sales script (holiday t-test and chart, total sales by date, store summary, store 20 regression). PROC IMPORT replaced by an 87-row sample of Walmart Rawdata.csv as datalines; libname path pointed at the bundle directory."
+}

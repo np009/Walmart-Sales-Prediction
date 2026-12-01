@@ -1,0 +1,276 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *MILESTONE 1 – Importing Data;
+5
+6          libname project ".";
+NOTE: Library PROJECT assigned path=..
+7
+8          /* sample of Walmart Rawdata.csv (stores 1, 2 and 20, every 5th week) in place of the PROC IMPORT file */
+9          data PROJECT.walmart;
+10         infile datalines;
+11         input Store Date :ddmmyy10. Weekly_Sales Holiday_Flag Temperature Fuel_Price CPI Unemployment;
+12         format Date ddmmyy10.;
+13         datalines;
+101        ;
+102        run;
+NOTE: DATA PROJECT.WALMART
+
+NOTE: Processing inline DATALINES (87 lines)
+
+NOTE: The data set PROJECT.WALMART has 87 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+103
+104        *MILESTONE 2 – Data Cleaning;
+105
+106        data data_cleaning;
+107        set project.walmart;
+108        Store_Number = put(Store,2.);
+109        drop Store;
+110        Unemployment = Unemployment/100;
+111        format Unemployment 8.4;
+112        format date WEEKDATE.;
+113        format weekly_sales dollar12.2;
+114        format fuel_price dollar12.2;
+115        format Unemployment PERCENTn.4;
+116        format CPI 8.2;
+117        rename Temperature = Temperature_in_Farrenheit;
+118        run;
+NOTE: DATA WORK.DATA_CLEANING
+
+NOTE: Variable PERCENTn is uninitialized.
+
+NOTE: There were 87 observations read from the data set PROJECT.WALMART.
+NOTE: The data set WORK.DATA_CLEANING has 87 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+119        data cleaned;
+120        retain store_number;
+121        set data_cleaning;
+122        run;
+NOTE: DATA WORK.CLEANED
+
+
+NOTE: There were 87 observations read from the data set WORK.DATA_CLEANING.
+NOTE: The data set WORK.CLEANED has 87 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+123        Title "Final Dataset";
+124        proc print data=cleaned (obs=40);
+125        run;
+NOTE: PROC PRINT data=WORK.CLEANED
+
+NOTE: PROC PRINT completed: 40 observations printed, 9 variables
+
+NOTE: There were 40 observations read from the data set WORK.CLEANED.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126        proc contents data = cleaned;
+127        run;
+NOTE: PROC CONTENTS data=WORK.CLEANED
+
+128
+129        proc means data = cleaned;
+130        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+131
+132
+133        *MILESTONE 3- EXPLORATORY ANALYSIS;
+134
+135        *PART 1. CREATE A NEW VARIABLE CALLED “YEAR” TO THE CLEANED DATASET BY USING THE YEAR FUNCTION;
+136
+137        Data cleaned_walmart;
+138        Set cleaned;
+139        Year=year(date);
+140        run;
+NOTE: DATA WORK.CLEANED_WALMART
+
+
+NOTE: There were 87 observations read from the data set WORK.CLEANED.
+NOTE: The data set WORK.CLEANED_WALMART has 87 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+141
+142        Title"Add a new variable 'year' to cleaned dataset";
+143        Proc Print Data=cleaned_walmart (obs=5);
+144        Run;
+NOTE: PROC PRINT data=WORK.CLEANED_WALMART
+
+NOTE: PROC PRINT completed: 5 observations printed, 10 variables
+
+NOTE: There were 5 observations read from the data set WORK.CLEANED_WALMART.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+145
+146        Proc Contents Data=cleaned_walmart;
+147        run;
+NOTE: PROC CONTENTS data=WORK.CLEANED_WALMART
+
+148
+149        Proc Means Data=cleaned_walmart n nmiss mean median max min stddev maxdec=1;
+150        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+151
+152        * PART 2. EXAMINE THE OVERALL SALES PERFORMANCE OVER YEARS;
+153
+154        Proc Means data=cleaned_walmart sum;
+155           var weekly_sales;
+156           class year;
+157        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+158
+159        Proc sgplot data=cleaned_walmart;
+160        title "Total Sales of walmart stores over three years";
+161        vbar year /response= weekly_sales nofill barwidth=.25;
+162        run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+163
+164
+165        *PART 3. WHO ARE THE TOP 5 STORES FOR EACH YEAR?;
+166
+167        *3.1 Sort the data set by year store, list the top 5 stores;
+168
+169        *3.2 Sorting the data by year and weekly_sales;
+170        Proc sort data=cleaned_walmart;
+171        by year descending weekly_sales;
+172        run;
+NOTE: PROC SORT data=WORK.CLEANED_WALMART
+
+NOTE: There were 87 observations read from the data set WORK.CLEANED_WALMART.
+NOTE: The data set WORK.CLEANED_WALMART has 87 observations and 10 variables.
+NOTE: PROC SORT statement used.
+173
+174        *3.3 Creating a rank variable for each year;
+175           data cleaned_walmart_ranked;
+176           set cleaned_walmart;
+177           by year;
+178           if first.year then rank=1;
+179           else rank+1;
+180        run;
+NOTE: DATA WORK.CLEANED_WALMART_RANKED
+
+
+NOTE: There were 87 observations read from the data set WORK.CLEANED_WALMART.
+NOTE: The data set WORK.CLEANED_WALMART_RANKED has 87 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+181
+182        *3.4 Filtering the top 5 sales performance for each year and create a table for that;
+183        proc sql;
+184           create table top5_walmart as
+185           select *
+186           from cleaned_walmart_ranked
+187           where rank <= 5
+188           order by year, rank;
+189        quit;
+NOTE: PROC SQL 
+
+NOTE: Table WORK.TOP5_WALMART created, with 15 rows and 11 columns.
+NOTE: PROC SQL statement used.
+190
+191
+192        proc print data=top5_walmart (keep=rank year store_number weekly_sales);
+193        id rank year;
+194        title"Top5 walmart stores from each year";
+195        run;
+NOTE: PROC PRINT data=WORK.TOP5_WALMART
+
+NOTE: PROC PRINT completed: 15 observations printed, 4 variables
+
+NOTE: There were 15 observations read from the data set WORK.TOP5_WALMART.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+196
+197
+198        *3.5 Creating a bar chart of top 5 Walmart stores by year;
+199        proc sgplot data=top5_walmart;
+200           title 'Top 5 Walmart Stores by Year';
+201           vbar store_number / response=weekly_sales group=year groupdisplay=cluster
+202                         datalabel=rank;
+203           xaxis label="Top5 stores";
+204           yaxis label='Sales';
+205        run;
+NOTE: PROC SGPLOT data=WORK.TOP5_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+206
+207
+208        *PART 4. GRAPHS AND CHARTS HELP TO EXPLORE THE OUTLIERS OF THE DATASET;
+209
+210        *4.1 Using proc mean to check the values of mean and median of each variable;
+211
+212        Proc Means Data=cleaned_walmart mean median max min stddev maxdec=1;
+213        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+214
+215        *4.2 Based on the results, we want to check the normality of weekly_sales, temperate and CPI by creating histogram and Boxplot;
+216
+217        *4.2.1 Creating histogram and simple boxplot for the weekly_sales;
+218        Title "Histogram of weekly_sales with a Normal Curve Overlaid";
+219        Proc Sgplot Data=cleaned_walmart;
+220        histogram weekly_sales/;
+221        Density weekly_sales;
+222        Run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+223
+224        Title "Boxplot of weekly_sales";
+225        Proc Sgplot data=cleaned_walmart;
+226        hbox weekly_sales/ group=year;
+227        run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+228
+229        *4.2.2 Create histogram and simple boxplot for temperature_in_Farrenheit;
+230        Title "Histogram of Temperature with a Normal Curve Overlaid";
+231        Proc Sgplot Data=cleaned_walmart;
+232        histogram temperature_in_Farrenheit;
+233        Density temperature_in_Farrenheit;
+234        Run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+235
+236        Title "Boxplot of temperature";
+237        Proc Sgplot data =cleaned_walmart;
+238        vbox temperature_in_Farrenheit/group =year;
+239        run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+240
+241        *4.2.3 Create histogram and simple boxplot for CPI;
+242        Title "Histogram of CPI with a Normal Curve Overlaid";
+243        Proc Sgplot Data=cleaned_walmart;
+244        histogram CPI;
+245        Density CPI;
+246        Run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot6.svg
+247
+248        Title "Boxplot of CPI";
+249        Proc Sgplot data =cleaned_walmart;
+250        vbox CPI /group =year;
+251        run;
+NOTE: PROC SGPLOT data=WORK.CLEANED_WALMART
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot7.svg
